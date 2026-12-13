@@ -81,15 +81,7 @@ function Accepts (req) {
 
 Accepts.prototype.type =
 Accepts.prototype.types = function (types_) {
-  var types = types_
-
-  // support flattened arguments
-  if (types && !Array.isArray(types)) {
-    types = new Array(arguments.length)
-    for (var i = 0; i < types.length; i++) {
-      types[i] = arguments[i]
-    }
-  }
+  var types = toList(types_, arguments)
 
   // no types, return all requested types
   if (!types || types.length === 0) {
@@ -125,22 +117,7 @@ Accepts.prototype.types = function (types_) {
 
 Accepts.prototype.encoding =
 Accepts.prototype.encodings = function (encodings_) {
-  var encodings = encodings_
-
-  // support flattened arguments
-  if (encodings && !Array.isArray(encodings)) {
-    encodings = new Array(arguments.length)
-    for (var i = 0; i < encodings.length; i++) {
-      encodings[i] = arguments[i]
-    }
-  }
-
-  // no encodings, return all requested encodings
-  if (!encodings || encodings.length === 0) {
-    return this.negotiator.encodings()
-  }
-
-  return this.negotiator.encodings(encodings)[0] || false
+  return negotiateFirst(this.negotiator, 'encodings', toList(encodings_, arguments))
 }
 
 /**
@@ -158,22 +135,7 @@ Accepts.prototype.encodings = function (encodings_) {
 
 Accepts.prototype.charset =
 Accepts.prototype.charsets = function (charsets_) {
-  var charsets = charsets_
-
-  // support flattened arguments
-  if (charsets && !Array.isArray(charsets)) {
-    charsets = new Array(arguments.length)
-    for (var i = 0; i < charsets.length; i++) {
-      charsets[i] = arguments[i]
-    }
-  }
-
-  // no charsets, return all requested charsets
-  if (!charsets || charsets.length === 0) {
-    return this.negotiator.charsets()
-  }
-
-  return this.negotiator.charsets(charsets)[0] || false
+  return negotiateFirst(this.negotiator, 'charsets', toList(charsets_, arguments))
 }
 
 /**
@@ -193,22 +155,50 @@ Accepts.prototype.lang =
 Accepts.prototype.langs =
 Accepts.prototype.language =
 Accepts.prototype.languages = function (languages_) {
-  var languages = languages_
+  return negotiateFirst(this.negotiator, 'languages', toList(languages_, arguments))
+}
 
-  // support flattened arguments
-  if (languages && !Array.isArray(languages)) {
-    languages = new Array(arguments.length)
-    for (var i = 0; i < languages.length; i++) {
-      languages[i] = arguments[i]
-    }
+/**
+ * Normalize the flattened-arguments form `fn(a, b, c)` into the
+ * array form `fn([a, b, c])`. Arrays and empty values pass through.
+ *
+ * @param {String|Array} first the first argument of the caller
+ * @param {Arguments} args the full `arguments` object of the caller
+ * @return {Array|String|undefined}
+ * @private
+ */
+
+function toList (first, args) {
+  if (!first || Array.isArray(first)) {
+    return first
   }
 
-  // no languages, return all requested languages
-  if (!languages || languages.length === 0) {
-    return this.negotiator.languages()
+  var list = new Array(args.length)
+  for (var i = 0; i < list.length; i++) {
+    list[i] = args[i]
   }
 
-  return this.negotiator.languages(languages)[0] || false
+  return list
+}
+
+/**
+ * Ask the negotiator for the best match among `list`, or for every
+ * accepted value (in order of preference) when `list` is empty.
+ *
+ * @param {Negotiator} negotiator
+ * @param {String} method one of "encodings", "charsets" or "languages"
+ * @param {Array} [list]
+ * @return {Array|String|Boolean}
+ * @private
+ */
+
+function negotiateFirst (negotiator, method, list) {
+  // no values given, return all requested values
+  if (!list || list.length === 0) {
+    return negotiator[method]()
+  }
+
+  return negotiator[method](list)[0] || false
 }
 
 /**

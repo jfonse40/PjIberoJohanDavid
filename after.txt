@@ -1,0 +1,27 @@
+✔ se puede llamar con y sin new (0.778783ms)
+✔ los alias apuntan a la misma función (0.139948ms)
+✔ types: sin encabezado Accept devuelve el primer tipo (0.105236ms)
+✔ types: sin argumentos devuelve los tipos aceptados (0.790515ms)
+✔ types: acepta lista como argumentos o como arreglo (0.46681ms)
+✔ types: acepta extensiones y tipos MIME completos (0.132022ms)
+✔ types: devuelve false si nada coincide (0.106978ms)
+✔ types: ignora extensiones desconocidas (0.074679ms)
+✔ types: arreglo vacío devuelve todos los tipos aceptados (0.307247ms)
+✔ encodings: lista aceptada, mejor opción y false (0.511409ms)
+✔ encodings: sin encabezado (0.10871ms)
+✔ charsets: lista aceptada, mejor opción y false (0.324286ms)
+✔ charsets: sin encabezado devuelve todos (0.076293ms)
+✔ languages: lista aceptada, mejor opción y false (0.27282ms)
+✔ languages: sin encabezado devuelve todos (0.086372ms)
+✔ las instancias conservan los encabezados de la petición (0.036779ms)
+✔ exporta la conexión y la crea con las variables de entorno (1.71396ms)
+✔ con conexión exitosa muestra el mensaje de éxito (0.423299ms)
+✔ con error de conexión NO debe anunciar éxito (0.32807ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.835717

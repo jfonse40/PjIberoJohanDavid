@@ -1,18 +1,24 @@
 const mysql = require('mysql2');
 require('dotenv').config();
 
-const connection = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-});
+function readConfig(env) {
+    return {
+        host: env.DB_HOST,
+        user: env.DB_USER,
+        password: env.DB_PASSWORD,
+        database: env.DB_NAME
+    };
+}
 
-connection.connect((err) => {
-    if(err){
-        console.log('Error al conectar con la base de datos', err);
+function onConnect(err) {
+    if (err) {
+        console.error('Error al conectar con la base de datos', err);
+        return;
     }
-    console.log('Conexion exitosa!!')
-});
+    console.log('Conexion exitosa!!');
+}
+
+const connection = mysql.createConnection(readConfig(process.env));
+connection.connect(onConnect);
 
 module.exports = connection;

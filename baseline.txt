@@ -1,0 +1,50 @@
+✔ se puede llamar con y sin new (0.732686ms)
+✔ los alias apuntan a la misma función (0.13406ms)
+✔ types: sin encabezado Accept devuelve el primer tipo (0.155906ms)
+✔ types: sin argumentos devuelve los tipos aceptados (0.925706ms)
+✔ types: acepta lista como argumentos o como arreglo (0.364831ms)
+✔ types: acepta extensiones y tipos MIME completos (0.202265ms)
+✔ types: devuelve false si nada coincide (0.153554ms)
+✔ types: ignora extensiones desconocidas (0.111003ms)
+✔ types: arreglo vacío devuelve todos los tipos aceptados (0.176749ms)
+✔ encodings: lista aceptada, mejor opción y false (0.559808ms)
+✔ encodings: sin encabezado (0.138351ms)
+✔ charsets: lista aceptada, mejor opción y false (0.276845ms)
+✔ charsets: sin encabezado devuelve todos (0.058297ms)
+✔ languages: lista aceptada, mejor opción y false (0.373014ms)
+✔ languages: sin encabezado devuelve todos (0.139474ms)
+✔ las instancias conservan los encabezados de la petición (0.048719ms)
+✔ exporta la conexión y la crea con las variables de entorno (1.484941ms)
+✔ con conexión exitosa muestra el mensaje de éxito (0.436966ms)
+✖ con error de conexión NO debe anunciar éxito (5.377736ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.190512
+
+✖ failing tests:
+
+test at test/db.test.js:65:1
+✖ con error de conexión NO debe anunciar éxito (5.377736ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!calls.logs.some(([, m]) => m.includes('Conexion exitosa')))
+  
+      at TestContext.<anonymous> (/tmp/claude-0/s/388645154991/scratchpad/work/orig/test/db.test.js:68:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
